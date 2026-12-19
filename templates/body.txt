@@ -1,0 +1,15 @@
+Dear International Admissions / Study Abroad Team,
+
+My name is [YOUR NAME], and I am an undergraduate student in [YOUR DEGREE PROGRAM] at [YOUR HOME INSTITUTION] in [COUNTRY]. I am interested in a one-semester visiting-student placement at {{ UNIVERSITY_NAME }} for [TERM / ACADEMIC YEAR].
+
+Could you please advise whether your university considers international visiting undergraduate students from my institution? I would also appreciate information about available courses related to [YOUR FIELD OF STUDY], eligibility and nomination requirements, application deadlines, required documents, tuition and other fees, and whether an acceptance or conditional offer letter may be issued for my sponsorship application.
+
+I can provide academic records and other documents after you confirm the applicable process. I understand that eligibility, admission, fees, and any scholarship or sponsorship decision are determined by the relevant institutions.
+
+Thank you for your time and guidance.
+
+Kind regards,
+[YOUR NAME]
+[YOUR DEGREE PROGRAM]
+[YOUR HOME INSTITUTION]
+[YOUR CONTACT EMAIL]

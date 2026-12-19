@@ -1,0 +1,36 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Local Python environment / caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Private campaign data and generated artifacts
+*.sqlite3
+*.sqlite3-*
+sent_log.csv
+report.xlsx
+review/
+tmp/
+exclude.txt
+blocklist.txt
+overrides.csv
+*.pdf
+*.xlsx
+*.xlsm
+private_templates/
+dashboard/private-index.html
+dashboard/data/*.json
+dashboard/data/*.csv
+templates/priority_outreach_*/
+
+# Local editor files
+.vscode/
+.idea/
+
+# User-provided specification files
+uni-mailer-spec.txt
+revised_spec.txt
