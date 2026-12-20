@@ -1,15 +1,22 @@
 Dear International Admissions / Study Abroad Team,
 
-My name is [YOUR NAME], and I am an undergraduate student in [YOUR DEGREE PROGRAM] at [YOUR HOME INSTITUTION] in [COUNTRY]. I am interested in a one-semester visiting-student placement at {{ UNIVERSITY_NAME }} for [TERM / ACADEMIC YEAR].
+My name is Azyan Elahi, and I am an undergraduate student in BS Computer Science at UET Lahore, Pakistan. I am writing to enquire about a one-semester visiting-student placement at {{ UNIVERSITY_NAME }} for Spring 2027, and I am applying for the HEC Allama Iqbal Scholarship (Higher Education Commission, Pakistan) to support it.
 
-Could you please advise whether your university considers international visiting undergraduate students from my institution? I would also appreciate information about available courses related to [YOUR FIELD OF STUDY], eligibility and nomination requirements, application deadlines, required documents, tuition and other fees, and whether an acceptance or conditional offer letter may be issued for my sponsorship application.
+Could you please advise on the following?
 
-I can provide academic records and other documents after you confirm the applicable process. I understand that eligibility, admission, fees, and any scholarship or sponsorship decision are determined by the relevant institutions.
+- Whether the university considers visiting undergraduate students from my institution
+- Available Computer Science courses for visiting students
+- Eligibility and nomination requirements
+- Application deadlines and required documents
+- Tuition and other fees
+- Whether an acceptance or conditional offer letter can be issued to support my HEC Allama Iqbal Scholarship application
 
-Thank you for your time and guidance.
+I can provide academic records and other documents once you confirm the process. I understand that eligibility, admission, fees, and any scholarship or sponsorship decision rest with the relevant institutions.
+
+Thank you for your time and guidance. I look forward to your reply.
 
 Kind regards,
-[YOUR NAME]
-[YOUR DEGREE PROGRAM]
-[YOUR HOME INSTITUTION]
-[YOUR CONTACT EMAIL]
+Azyan Elahi
+BS Computer Science, UET Lahore
+Pakistan
+sazyanzz600@gmail.com

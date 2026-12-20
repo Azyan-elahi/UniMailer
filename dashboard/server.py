@@ -11,7 +11,7 @@ from email.message import EmailMessage
 from email.utils import formatdate, make_msgid, parseaddr
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from dotenv import load_dotenv
 from parser import Recipient
@@ -19,8 +19,10 @@ from templating import TemplateRenderer
 from sender import MailSender
 try:
     from .mail_sync import sync_replies
+    from . import campaign
 except ImportError:
     from mail_sync import sync_replies
+    import campaign
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=Path(__file__).resolve().parent / "data"
@@ -201,6 +203,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status); self.send_header("Content-Type","application/json; charset=utf-8"); self.send_header("Cache-Control","no-store"); self.send_header("Content-Length",str(len(data))); self.end_headers(); self.wfile.write(data)
     def do_GET(self):
         path=urlparse(self.path).path
+        if path.startswith("/api/campaign/"): self.campaign_get(path); return
         if path=="/":
             data=HTML.read_bytes(); self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.send_header("Content-Length",str(len(data))); self.end_headers(); self.wfile.write(data); return
         summary,items,replies,source=all_data()
@@ -221,11 +224,53 @@ class Handler(BaseHTTPRequestHandler):
         else: self.send_json({"error":"Not found"},404)
     def do_POST(self):
         path=urlparse(self.path).path
+        if path.startswith("/api/campaign/"): self.campaign_post(path); return
         if path=="/api/replies/send":
             self.send_reply(); return
         if path!="/api/replies/refresh": self.send_json({"error":"Not found"},404); return
         try: self.send_json(sync_replies())
         except Exception as exc: self.send_json({"ok":False,"error":str(exc)},502)
+    def campaign_guard(self,post=False):
+        """Local-only access; blocks other websites from driving the sender."""
+        if not self.client_address[0].startswith(("127.","::1")):
+            self.send_json({"error":"Local dashboard requests only"},403); return False
+        port=os.getenv("DASHBOARD_PORT","8765"); hosts={f"127.0.0.1:{port}",f"localhost:{port}"}
+        if self.headers.get("Host","") not in hosts:
+            self.send_json({"error":"Unexpected host header"},403); return False
+        origin=self.headers.get("Origin")
+        if origin and origin not in {f"http://{h}" for h in hosts}:
+            self.send_json({"error":"Cross-site request blocked"},403); return False
+        if post and not self.headers.get("Content-Type","").startswith("application/json"):
+            self.send_json({"error":"JSON required"},415); return False
+        return True
+    def campaign_get(self,path):
+        if not self.campaign_guard(): return
+        try:
+            if path=="/api/campaign/status": self.send_json(campaign.status())
+            elif path=="/api/campaign/message":
+                email=(parse_qs(urlparse(self.path).query).get("email") or [""])[0]
+                self.send_json(campaign.message(email))
+            else: self.send_json({"error":"Not found"},404)
+        except ValueError as exc: self.send_json({"ok":False,"error":str(exc)},400)
+        except Exception as exc: self.send_json({"ok":False,"error":str(exc)[:300]},500)
+    def campaign_post(self,path):
+        if not self.campaign_guard(post=True): return
+        try:
+            size=int(self.headers.get("Content-Length","0"))
+            if size<2 or size>12_000_000: raise ValueError("Invalid request size")
+            body=json.loads(self.rfile.read(size))
+            if not isinstance(body,dict): raise ValueError("Invalid request")
+            if path=="/api/campaign/upload": out=campaign.save_upload(body.get("filename",""),body.get("data",""))
+            elif path=="/api/campaign/preview": out=campaign.preview(body.get("filename",""))
+            elif path=="/api/campaign/test": out=campaign.test_send(body.get("to",""))
+            elif path=="/api/campaign/start": out=campaign.start(body.get("count"),body.get("confirm",""),body.get("fingerprint",""))
+            elif path=="/api/campaign/pause": out=campaign.pause()
+            elif path=="/api/campaign/exclude": out=campaign.exclude(body.get("email",""))
+            elif path=="/api/campaign/rename": out=campaign.rename(body.get("email",""),body.get("name",""))
+            else: self.send_json({"error":"Not found"},404); return
+            self.send_json(out)
+        except (ValueError,FileNotFoundError,json.JSONDecodeError) as exc: self.send_json({"ok":False,"error":str(exc)},400)
+        except Exception as exc: self.send_json({"ok":False,"error":str(exc)[:300]},500)
     def send_reply(self):
         if not self.client_address[0].startswith(("127.","::1")):
             self.send_json({"error":"Local dashboard requests only"},403); return

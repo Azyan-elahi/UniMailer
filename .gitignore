@@ -34,3 +34,15 @@ templates/priority_outreach_*/
 # User-provided specification files
 uni-mailer-spec.txt
 revised_spec.txt
+
+.env
+venv/
+.venv/
+__pycache__/
+sent_log.sqlite3*
+sent_log.csv
+report.xlsx
+review/
+campaign_uploads/
+exclude.txt
+overrides.csv
